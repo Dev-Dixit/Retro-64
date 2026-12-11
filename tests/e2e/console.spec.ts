@@ -39,12 +39,29 @@ async function initialImage(page: Page) {
 }
 
 test('desktop console starts with 64-in-1, toggles power, persists settings and enters fullscreen', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Console room.' })).toBeVisible()
+  await expect(page.getByRole('banner')).toBeVisible()
+  const header = (await page.getByRole('banner').boundingBox())!
+  expect(header.height).toBeLessThan(55)
+  await expect(button(page, 'Player 1 RIGHT')).toHaveCount(0)
+  await button(page, 'Controller').click()
   await expect(button(page, 'Player 1 RIGHT')).toBeVisible()
+  await button(page, 'Controller').click()
   await expect(page.getByRole('heading', { name: '64-in-1', exact: true }).first()).toBeVisible()
   await button(page, 'PRESS START').click()
   await expect(button(page, 'Pause')).toBeVisible({ timeout: 50000 })
+  const video = (await page.locator('iframe[title="NES game display"]').boundingBox())!
+  expect(video.height).toBeGreaterThan(560)
+  await expect(button(page, 'Fullscreen')).toBeInViewport({ ratio: 1 })
+  await page.setViewportSize({ width: 1024, height: 600 })
+  const closedHeight = (await page.locator('.screen').boundingBox())!.height
+  await button(page, 'Controller').click()
+  await expect(page.getByRole('region', { name: 'Virtual controller' })).toBeInViewport({ ratio: 1 })
+  await expect(button(page, 'Fullscreen')).toBeInViewport({ ratio: 1 })
+  expect((await page.locator('.screen').boundingBox())!.height).toBeLessThan(closedHeight)
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(600)
+  await button(page, 'Controller').click()
   const menu = await initialImage(page)
   await page.keyboard.down('ShiftRight')
   await expect.poll(async () => (await gameImage(page)).hash).not.toBe(menu)
@@ -91,12 +108,20 @@ test('plain HTTP on a LAN origin seeds the library and starts 64-in-1', async ({
 })
 
 test('phone portrait and landscape show the screen and both sides of the controller', async ({ page }) => {
-  for (const [width,height] of [[390,844],[844,390]]) {
+  for (const [width,height] of [[320,568],[390,844],[844,390]]) {
     await page.setViewportSize({ width, height })
     await page.goto('/')
     await expect(button(page, 'Player 1 LEFT')).toBeVisible()
     await expect(button(page, 'Player 1 A')).toBeVisible()
     await expect(button(page, 'PRESS START')).toBeVisible()
+    await expect(button(page, 'Library')).toBeInViewport({ ratio: 1 })
+    await expect(button(page, 'Fullscreen')).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(17, 17, 25)')
+    if (height > width) {
+      const screen = (await page.locator('.screen').boundingBox())!
+      expect(screen.width).toBeGreaterThan(width - 35)
+      expect(screen.width / screen.height).toBeCloseTo(4 / 3, 1)
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
   }
 })
@@ -133,6 +158,7 @@ test('imports and manages a local cartridge, detects duplicates and invalid file
 test('starts a real NES session, accepts input, pauses, resets and reloads saves', async ({ page }) => {
   await page.goto('/')
   await launchDemo(page)
+  await button(page, 'Controller').click()
   const baseline = await initialImage(page)
   await page.keyboard.down('ArrowRight')
   await expect(button(page, 'Player 1 RIGHT')).toHaveAttribute('aria-pressed', 'true')
@@ -224,7 +250,7 @@ test('shows a loading and recoverable emulator failure', async ({ browser, baseU
 })
 
 for (const fallback of [false, true]) {
-  test(`touch fullscreen fits both orientations (${fallback ? 'viewport fallback' : 'native'})`, async ({ browser, baseURL }) => {
+  test(`Press Start opens touch fullscreen in both orientations (${fallback ? 'viewport fallback' : 'native'})`, async ({ browser, baseURL }) => {
     const context = await browser.newContext({
       baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 },
     })
@@ -238,7 +264,6 @@ for (const fallback of [false, true]) {
       await page.goto('/')
       await button(page, 'PRESS START').tap()
       await expect(button(page, 'Pause')).toBeVisible({ timeout: 50000 })
-      await button(page, 'Fullscreen').tap()
       const exit = button(page, 'Exit fullscreen')
       await expect(exit).toBeVisible()
       await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(!fallback)
@@ -276,6 +301,9 @@ for (const fallback of [false, true]) {
       await exit.tap()
       await expect(exit).toHaveCount(0)
       await expect(button(page, 'Pause')).toBeVisible()
+      expect((await page.locator('.screen').boundingBox())!.height).toBeLessThan(270)
+      await button(page, 'Fullscreen').tap()
+      await expect(exit).toBeVisible()
     } finally { await context.close() }
   })
 }
@@ -289,7 +317,6 @@ test('players can drag, customize, save and apply separate touch layouts', async
     await page.goto('/')
     await button(page, 'PRESS START').tap()
     await expect(button(page, 'Pause')).toBeVisible({ timeout: 50000 })
-    await button(page, 'Fullscreen').tap()
     await button(page, 'Edit touch layout').tap()
     const editor = page.getByRole('dialog', { name: 'Touch layout' })
     const control = button(page, 'Position A')
@@ -323,7 +350,7 @@ test('players can drag, customize, save and apply separate touch layouts', async
     await page.reload()
     await button(page, 'PRESS START').tap()
     await expect(button(page, 'Pause')).toBeVisible({ timeout: 50000 })
-    await button(page, 'Fullscreen').tap()
+    await expect(button(page, 'Exit fullscreen')).toBeVisible()
     await expect(button(page, 'Player 1 Turbo A')).toHaveCount(0)
     await expect(button(page, 'Player 1 A')).toHaveCSS('background-color', 'rgba(252, 251, 237, 0.9)')
     await page.setViewportSize({ width: 844, height: 390 })
@@ -352,7 +379,7 @@ test('warm production installation reloads and plays a stored cartridge offline'
   await button(page, 'Power').click()
   await context.setOffline(true)
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Console room.' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Television' })).toBeVisible()
   await button(page, 'Library').click()
   await button(page, 'Play Offline cart').click()
   await expect(button(page, 'Pause')).toBeVisible({ timeout: 50000 })

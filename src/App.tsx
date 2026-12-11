@@ -10,26 +10,22 @@ import {
   Maximize,
   Minimize,
   SlidersHorizontal,
-  Monitor,
   Upload,
   Play,
   Pause,
   Save,
   Keyboard,
-  HardDrive,
-  ChevronRight,
-  Disc3,
   Camera,
   Download,
   Trash2,
   Joystick,
-  Layers3,
 } from "lucide-react";
 import { EMULATOR_VERSION, NesSession } from "./emulator/session";
 import { Controller, ControlSettings, useConsoleInput } from "./controller";
 import { TouchLayoutEditor } from "./controller/TouchLayoutEditor";
 import { layoutKey, readTouchLayouts, type Orientation } from "./controller/touchLayouts";
 import "./controller/touchLayout.css";
+import "./consoleTheme.css";
 import {
   LibraryPanel,
   importRom,
@@ -69,6 +65,7 @@ export default function App() {
     [slot, setSlot] = useState(0),
     [states, setStates] = useState<SavedState[]>([]);
   const [touchFullscreen, setTouchFullscreen] = useState(false);
+  const [desktopPad, setDesktopPad] = useState(false);
   const [editingLayout, setEditingLayout] = useState(false);
   const resumeAfterLayout = useRef(false);
   const [touchLayouts, setTouchLayouts] = useState(readTouchLayouts);
@@ -191,17 +188,27 @@ export default function App() {
     if (resumeAfterLayout.current && phase === "paused") pause();
     resumeAfterLayout.current = false;
   }
+  async function enterTouchFullscreen() {
+    const stage = consoleRef.current!;
+    setTouchFullscreen(true);
+    stage.focus({ preventScroll: true });
+    // The fixed viewport also works when the browser cannot fullscreen an element.
+    await stage.requestFullscreen?.().catch(() => {});
+  }
+  function pressStart() {
+    if (!touchFullscreen && !document.fullscreenElement && matchMedia("(pointer: coarse)").matches) {
+      // Request fullscreen before starting the asynchronous cartridge load.
+      void enterTouchFullscreen();
+    }
+    void launch();
+  }
   async function fullscreen() {
     try {
       if (touchFullscreen || document.fullscreenElement) {
         if (document.fullscreenElement) await document.exitFullscreen();
         setTouchFullscreen(false);
       } else if (matchMedia("(pointer: coarse)").matches) {
-        const stage = consoleRef.current!;
-        setTouchFullscreen(true);
-        stage.focus({ preventScroll: true });
-        // The fixed viewport also works when the browser cannot fullscreen an element.
-        await stage.requestFullscreen?.().catch(() => {});
+        await enterTouchFullscreen();
       } else {
         await display.current!.requestFullscreen();
       }
@@ -281,21 +288,10 @@ export default function App() {
       <header className="mast">
         <div className="mast-inner">
           <a className="wordmark" href="./" aria-label="Retro64 home">
-            <span className="mark">
-              <i />
-              <i />
-              <i />
-            </span>
-            RETRO<b>64</b>
+            <span className="brand-icon" aria-hidden="true"><Gamepad2 size={17} /></span>
+            <span>Retro<b>64</b></span>
           </a>
-          <nav>
-            <button
-              className={panel !== "library" ? "selected" : ""}
-              onClick={() => setPanel(null)}
-            >
-              <Gamepad2 />
-              Console
-            </button>
+          <nav aria-label="Main">
             <button
               className={panel === "library" ? "selected" : ""}
               onClick={() => open("library")}
@@ -305,10 +301,6 @@ export default function App() {
             </button>
           </nav>
           <div className="mast-end">
-            <span className="system">
-              <i className={"led " + (!powered ? "dark" : "")} />
-              {powered ? "System online" : "System offline"}
-            </span>
             <button
               className="icon"
               aria-label="Settings"
@@ -319,28 +311,16 @@ export default function App() {
           </div>
         </div>
       </header>
-      <main className={touchFullscreen ? "touch-fullscreen" : active ? "playing" : ""} ref={consoleRef} tabIndex={-1}>
-        <div className="page-heading">
-          <div className="eyebrow">
-            <span className="red-line" /> RETRO64 ENTERTAINMENT SYSTEM
-          </div>
-          <h1>
-            Console room<span>.</span>
-          </h1>
-        </div>
+      <main className={`${touchFullscreen ? "touch-fullscreen" : active ? "playing" : ""}${desktopPad ? " show-desktop-pad" : ""}`} ref={consoleRef} tabIndex={-1}>
         <div className="workspace">
           <div className="primary">
-            <section className="television" aria-label="Television">
-              <i className="screw tl" />
-              <i className="screw tr" />
-              <div className="tv-heading">
-                <span>
-                  <Monitor size={15} /> VIDEO OUTPUT
-                </span>
-                <span>
-                  NTSC <i className="divider" /> CH 03
-                </span>
-              </div>
+            <section className="television" aria-label="Television"
+              onDragOver={(e) => { if (e.dataTransfer.types.includes("Files")) e.preventDefault(); }}
+              onDrop={(e) => {
+                if (!e.dataTransfer.files.length) return;
+                e.preventDefault();
+                void insert(e.dataTransfer.files[0]);
+              }}>
               <div className="bezel" ref={display}>
                 <div
                   className={
@@ -368,7 +348,7 @@ export default function App() {
                     >
                       <div className="title-copy">
                         <small>
-                          {isDemo ? "ORIGINAL HOMEBREW" : "LOADED CARTRIDGE"}
+                          {isDemo ? "HOMEBREW" : "INSERTED CARTRIDGE"}
                         </small>
                         <h2>
                           {isDemo ? (
@@ -381,7 +361,7 @@ export default function App() {
                             title
                           )}
                         </h2>
-                        <button className="start" onClick={() => launch()}>
+                        <button className="start" onClick={pressStart}>
                           <Play size={13} fill="currentColor" /> PRESS START
                         </button>
                       </div>
@@ -419,59 +399,27 @@ export default function App() {
                   )}
                 </div>
               </div>
-              <div className="tv-foot">
-                <span className="tv-brand">
-                  R64<span>VISION</span>
-                </span>
-                <div className="vents" />
-                <span className="power-lamp">
-                  <i className={"led " + (!powered ? "dark" : "")} />
-                  POWER
-                </span>
-              </div>
             </section>
-            <div className="pad-heading">
-              <span>
-                <Joystick size={15} /> CONTROLLER
-              </span>
-              <div className="pad-heading-actions">
-                <button onClick={editLayout}><SlidersHorizontal size={15} /> Touch layout</button>
-                <button onClick={() => open("controls")}><Keyboard size={15} /> Input settings</button>
+            <div id="controller-deck" className="controller-deck">
+              <div className="pad-heading">
+                <span>
+                  <Joystick size={15} /> CONTROLLER
+                </span>
+                <div className="pad-heading-actions">
+                  <button onClick={editLayout}><SlidersHorizontal size={15} /> Touch layout</button>
+                  <button onClick={() => open("controls")}><Keyboard size={15} /> Input settings</button>
+                </div>
               </div>
+              <Controller input={input} overlay={touchFullscreen ? touchLayouts[orientation] : undefined} />
             </div>
-            <Controller input={input} overlay={touchFullscreen ? touchLayouts[orientation] : undefined} />
           </div>
-          <aside>
+          <aside aria-label="Console toolbar">
             <section className="bay">
-              <h2>
-                <Layers3 size={19} />
-                Cartridge bay
-              </h2>
-              <div
-                className="cart-stage"
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  const f = e.dataTransfer.files[0];
-                  if (f) void insert(f);
-                }}
-              >
-                <div className="physical-cart">
-                  <div className="ribs" />
-                  <div className={"cart-art " + (!isDemo ? "custom-rom" : "")}>
-                    <span>{title}</span>
-                    <small>RETRO64 GAME PAK</small>
-                  </div>
-                  <div className="cart-indent" />
-                </div>
-                <div className="cart-shadow" />
-              </div>
               <div className="cart-info">
+                <span className="cartridge-icon" aria-hidden="true"><Gamepad2 size={16} /></span>
                 <div>
-                  <small>INSERTED CARTRIDGE</small>
-                  <h3>{title}</h3>
+                  <h3 title={title}>{title}</h3>
                 </div>
-                <span className="tag">NES</span>
               </div>
               <input
                 ref={file}
@@ -491,17 +439,8 @@ export default function App() {
                 <Upload size={16} />
                 Load ROM
               </button>
-              <button className="secondary-btn" onClick={() => open("library")}>
-                <LibraryBig size={16} />
-                Game library
-                <ChevronRight size={15} />
-              </button>
             </section>
             <section className="utility">
-              <h2>
-                <Settings2 size={18} />
-                Console controls
-              </h2>
               <div className="tool-grid">
                 <button onClick={() => stop(powered ? "off" : "ready")}>
                   <Power />
@@ -531,6 +470,10 @@ export default function App() {
                 >
                   {options.muted ? <VolumeX /> : <Volume2 />}
                   {options.muted ? "Unmute" : "Sound"}
+                </button>
+                <button className="desktop-pad-toggle" aria-expanded={desktopPad}
+                  aria-controls="controller-deck" onClick={() => setDesktopPad(!desktopPad)}>
+                  <Gamepad2 /> Controller
                 </button>
                 <button onClick={fullscreen}>
                   <Maximize />
@@ -627,14 +570,6 @@ export default function App() {
         {touchFullscreen && notice && !editingLayout && (
           <div className="toast touch-toast" role="status">{notice}</div>
         )}
-        <footer>
-          <span>
-            <Disc3 size={14} /> RETRO64 <b>/</b> 8-BIT CONSOLE
-          </span>
-          <span>
-            <HardDrive size={13} /> LOCAL STORAGE
-          </span>
-        </footer>
       </main>
       {panel && (
         <Modal

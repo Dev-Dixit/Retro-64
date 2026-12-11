@@ -1,0 +1,269 @@
+:root {
+  --console-bg: #111119;
+  --console-panel: #1c1c29;
+  --console-button: #252538;
+  --console-line: #373749;
+  --console-text: #f6eee4;
+  --console-muted: #b1adc1;
+  --console-accent: #ffc08e;
+  --console-lilac: #c4b8ff;
+  background: var(--console-bg);
+}
+
+body { min-height: 100dvh; background: var(--console-bg); }
+.mast { background: #171720; border-color: #2c2c3b; }
+.mast .mast-inner {
+  width: min(1600px, calc(100% - 28px));
+  gap: 8px;
+  height: 52px;
+}
+.mast .wordmark {
+  gap: 9px;
+  color: var(--console-text);
+  font: 800 20px/1 system-ui, sans-serif;
+  letter-spacing: -.045em;
+}
+.mast .wordmark b { color: var(--console-accent); }
+.brand-icon, .cartridge-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  color: var(--console-accent);
+  background: #30253a;
+  border: 1px solid #523952;
+  border-radius: 8px;
+}
+.mast nav { margin-left: auto; }
+.mast nav button {
+  height: 36px;
+  gap: 7px;
+  padding: 0 9px;
+  color: var(--console-text);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.mast nav button.selected { background: #292439; border-color: #453958; color: var(--console-lilac); }
+.mast nav svg { display: block; width: 16px; }
+.mast .mast-end { margin-left: 0; }
+.mast-end .icon {
+  background: var(--console-button);
+  color: var(--console-text);
+  border-color: var(--console-line);
+  width: 36px;
+  height: 36px;
+}
+
+main:not(.touch-fullscreen) .bezel { border-color: var(--console-line); background: #090910; }
+main:not(.touch-fullscreen) .screen { background: #08080e; }
+main .title-screen.custom-rom {
+  background:
+    radial-gradient(ellipse at 48% 42%, #322448, transparent 67%),
+    linear-gradient(150deg, #1a162a, #0c0c16 76%);
+}
+.title-screen.custom-rom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .42;
+  background: radial-gradient(circle, #9478b7 0.65px, transparent 0.9px) 0 0 / 15px 15px;
+  mask-image: radial-gradient(ellipse, transparent 14%, #000 92%);
+  pointer-events: none;
+}
+.title-screen.custom-rom::after {
+  content: "";
+  position: absolute;
+  inset: 12% 9%;
+  border: 1px solid #ad8ac728;
+  border-radius: 18px;
+  pointer-events: none;
+}
+main .title-screen.custom-rom .title-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  max-width: 90%;
+  margin: auto;
+}
+.title-copy small { color: #d9c9ef; letter-spacing: .19em; }
+.title-screen.custom-rom .title-copy h2 {
+  max-width: 100%;
+  color: #fff0df;
+  overflow-wrap: anywhere;
+  text-shadow: 0 4px #27162f, 0 0 28px #bd81d257;
+}
+.title-copy .start {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #ffe0bd;
+  border-radius: 8px;
+  background: #ffc18e;
+  color: #27192a;
+  box-shadow: 0 3px 0 #9b5860;
+  text-shadow: none;
+  font-size: 10px;
+}
+.title-copy .start:active { translate: 0 2px; box-shadow: 0 1px 0 #9b5860; }
+.overlay { background: #12111c; }
+.overlay.dim { background: #11111bb5; }
+
+main:not(.touch-fullscreen) .bay,
+main:not(.touch-fullscreen) .utility { color: var(--console-text); }
+main:not(.touch-fullscreen) .cart-info { gap: 7px; }
+main:not(.touch-fullscreen) .cart-info h3 {
+  color: var(--console-text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+main:not(.touch-fullscreen) .cart-info > div { min-width: 0; }
+main:not(.touch-fullscreen) .tool-grid button,
+main:not(.touch-fullscreen) .game-tools button,
+main:not(.touch-fullscreen) .bay .primary-btn,
+.pad-heading-actions > button {
+  background: var(--console-button);
+  border-color: var(--console-line);
+  color: var(--console-text);
+}
+main:not(.touch-fullscreen) .bay .primary-btn,
+main:not(.touch-fullscreen) .tool-grid button:last-child {
+  color: var(--console-accent);
+  background: #352537;
+  border-color: #624355;
+  box-shadow: none;
+}
+.pad-heading { color: var(--console-muted); }
+.pad-heading-actions > button:hover { background: #34314a; }
+
+.controller-deck .r64-pad:not(:has(.touch-surface--play)) {
+  color: var(--console-muted);
+  background: var(--console-panel);
+  border: 1px solid var(--console-line);
+  border-radius: 12px;
+  padding: 11px 14px 14px;
+  box-shadow: inset 0 1px #39384e, 0 4px 15px #09091060;
+}
+.controller-deck .r64-screw { display: none; }
+.controller-deck .r64-pad-rule { background: #424055; box-shadow: none; }
+main:not(.touch-fullscreen) .r64-port,
+.controller-deck .r64-turbo {
+  background: #2a293e;
+  color: #e1d9f4;
+  border-color: #5a5070;
+}
+.controller-deck .r64-cross { filter: drop-shadow(0 2px 0 #080811); }
+.controller-deck .r64-cross::before { background: #343247; }
+.controller-deck .r64-dir {
+  border-color: #504a67;
+  background: linear-gradient(#47435c, #302d45);
+}
+.controller-deck .r64-pivot { background: #332f46; box-shadow: inset 0 1px 2px #232133; }
+.controller-deck .r64-dir i { border-bottom-color: #d1c8e3; }
+.controller-deck .r64-pill { background: #504666; border-color: #8773a0; box-shadow: 0 2px #201a2d; }
+.controller-deck .r64-fire {
+  background: linear-gradient(#f2a888, #c47478);
+  color: #2e182d;
+  border-color: #d89093;
+  text-shadow: none;
+  box-shadow: inset 0 1px #ffdac2, 0 3px #5c334d;
+}
+.controller-deck .r64-dir[aria-pressed="true"],
+.controller-deck .r64-pill[aria-pressed="true"],
+.controller-deck .r64-turbo[aria-pressed="true"] { background: #726088; }
+.controller-deck .r64-fire[aria-pressed="true"] { background: #ffd6b1; }
+
+dialog { background: #1c1b27; border-color: #494357; color: var(--console-text); }
+dialog::backdrop { background: #0b0816c9; }
+.modal-body > header { border-color: #3a3549; }
+dialog .icon, dialog .settings-list select, dialog .secondary-btn {
+  background: var(--console-button);
+  border-color: var(--console-line);
+  color: var(--console-text);
+}
+dialog .settings-list label { border-color: var(--console-line); }
+dialog .settings-list input, dialog .layout-inspector input { accent-color: #f3a17f; }
+.r64-configuration .r64-config-tabs button[aria-pressed="true"],
+.r64-configuration .r64-config-players button[aria-pressed="true"],
+dialog .layout-profiles button[aria-pressed="true"] { background: #3c324f; color: #eee4ff; }
+dialog .layout-profiles, dialog .layout-footer { background: #1c1b27; }
+dialog .layout-preset button, dialog .layout-cancel, dialog .layout-inspector select, .r64-configuration select {
+  background: var(--console-button);
+  border-color: var(--console-line);
+  color: var(--console-text);
+}
+dialog .layout-inspector fieldset, dialog .layout-footer { border-color: #443e55; }
+dialog .layout-preview p { color: var(--console-muted); }
+dialog .layout-save { background: var(--console-accent); color: #231629; }
+.modal-body .rom-library { background: #222132; color: var(--console-text); border-color: var(--console-line); }
+.modal-body .rom-import { background: var(--console-accent); color: #231629; }
+.modal-body .rom-row.is-current, .modal-body .rom-actions button:hover { background: #39304d; }
+.modal-body .rom-tabs, .modal-body .rom-row { border-color: var(--console-line); }
+.modal-body .rom-tabs button[aria-pressed="true"] { border-color: var(--console-accent); }
+.modal-body .rom-title small, .modal-body .rom-empty span { color: var(--console-muted); }
+.modal-body .rom-empty, .modal-body .rom-edit input, .modal-body .rom-confirm button {
+  background: var(--console-button);
+  color: var(--console-text);
+  border-color: var(--console-line);
+}
+
+@media (max-width: 919px), (pointer: coarse) {
+  main:not(.touch-fullscreen) { width: min(650px, calc(100% - 24px)); padding: 10px 0 max(12px, env(safe-area-inset-bottom)); }
+  main:not(.touch-fullscreen) .workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  main:not(.touch-fullscreen) .primary { display: contents; }
+  main:not(.touch-fullscreen) .television { grid-row: 1; border: 0; padding: 0; background: transparent; box-shadow: none; }
+  main:not(.touch-fullscreen) .bezel { padding: 0; border: 1px solid var(--console-line); box-shadow: 0 5px 14px #08081080; }
+  main:not(.touch-fullscreen) .screen { aspect-ratio: 4 / 3; box-shadow: none; }
+  main:not(.touch-fullscreen) .screen:not(.curve) { border-radius: 10px; }
+  main:not(.touch-fullscreen) .workspace > aside { grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  main:not(.touch-fullscreen) .bay, main:not(.touch-fullscreen) .utility {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  main:not(.touch-fullscreen) .bay { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  main:not(.touch-fullscreen) .cart-info { min-width: 0; margin: 0; }
+  main:not(.touch-fullscreen) .cart-info h3 { margin: 0; font-size: 14px; letter-spacing: 0; }
+  main:not(.touch-fullscreen) .bay .primary-btn { width: auto; min-height: 38px; padding: 0 10px; flex-shrink: 0; font-size: 12px; }
+  main:not(.touch-fullscreen) .tool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 0; }
+  main:not(.touch-fullscreen) .tool-grid button, main:not(.touch-fullscreen) .game-tools button { gap: 4px; min-height: 37px; font-size: 11px; }
+  main:not(.touch-fullscreen) .tool-grid button:last-child {
+    color: #281829;
+    background: var(--console-accent);
+    border-color: #ffd4b4;
+  }
+  main:not(.touch-fullscreen) .key-guide { display: none; }
+  main:not(.touch-fullscreen) .controller-deck { grid-row: 3; }
+  main:not(.touch-fullscreen) .pad-heading { margin: 1px 0 7px; }
+  .controller-deck .r64-cross { --size: clamp(82px, 27cqw, 106px); }
+  .controller-deck .r64-fire { width: clamp(42px, 14cqw, 60px); }
+  .controller-deck .r64-pill { height: 23px; }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 919px) {
+  main:not(.touch-fullscreen) .screen { height: clamp(168px, 65dvh, 328px); aspect-ratio: auto; }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 630px) and (max-width: 919px) {
+  main:not(.touch-fullscreen) { width: calc(100% - 24px); }
+  main:not(.touch-fullscreen) .workspace { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+  main:not(.touch-fullscreen) .television { grid-column: 1; grid-row: 1 / span 2; }
+  main:not(.touch-fullscreen) .workspace > aside { grid-column: 2; grid-row: 1; }
+  main:not(.touch-fullscreen) .controller-deck { grid-column: 2; grid-row: 2; }
+}
+
+@media (min-width: 920px) and (pointer: fine) {
+  body { background: var(--console-bg); }
+  .mast { background: #171720; border-color: #2c2c3b; }
+  .mast .mast-inner { height: 100%; width: min(1600px, calc(100% - 40px)); }
+  main:not(.touch-fullscreen) .title-screen.custom-rom {
+    background: radial-gradient(ellipse at 48% 42%, #322448, transparent 67%), linear-gradient(150deg, #1a162a, #0c0c16 76%);
+  }
+}

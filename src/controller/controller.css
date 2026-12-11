@@ -76,36 +76,6 @@
 .r64-config-options select { max-width: 100%; }
 .r64-config-options input[type=range] { width: min(120px, 50%); }
 @media(max-width:400px) { .r64-config-grid { gap: 0 10px; } }
-@media (orientation:landscape) and (max-height:520px) and (max-width:950px) {
-  main.playing {
-    position: fixed; inset: 0; z-index: 2; margin: 0; max-width: none; width: 100%;
-    box-sizing: border-box; padding: max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
-    background: #dbdccd; overflow: auto;
-  }
-  main.playing .page-heading, main.playing footer, main.playing .pad-heading,main.playing .bay,main.playing .utility h2,main.playing .tool-grid,main.playing .tv-heading,main.playing .tv-foot,main.playing .television>.screw { display:none; }
-  main.playing .workspace,main.playing .primary { display:block; margin:0; }
-  main.playing .television {
-    box-sizing:border-box; width: min(60vw,calc((100dvh - 46px) * 1.15)); margin: 0 auto;
-    padding:4px; border-radius:8px; overflow:hidden;
-  }
-  main.playing .bezel { padding:3px; border-radius:4px; }
-  main.playing .screen { height: min(calc(100dvh - 62px),51vw); min-height:0; }
-  main.playing .r64-pad { position:static; container-type:normal; padding:0; border:0; box-shadow:none; background:none; }
-  main.playing .r64-pad-top,main.playing .r64-screw { display:none; }
-  main.playing .r64-cross { --size:clamp(85px,15vw,126px); position:absolute; left:max(2vw,env(safe-area-inset-left)); top:50%; translate:0 -50%; }
-  main.playing .r64-actions { position:absolute; right:max(2vw,env(safe-area-inset-right)); top:50%; translate:0 -50%; gap:6px; }
-  main.playing .r64-fire { width:clamp(36px,7vw,59px); }
-  main.playing .r64-middle { position:absolute; left:max(2vw,env(safe-area-inset-left)); bottom:3vh; gap:9px; padding:0; }
-  main.playing .workspace>aside { display:block; width:auto; }
-  main.playing .utility { margin:0 auto; padding:0; background:transparent; border:0; box-shadow:none; }
-  main.playing .game-tools { display:flex; justify-content:center; gap:8px; width:min(60vw,400px); margin:4px auto 0; }
-  main.playing .game-tools button { min-height:28px; padding:3px 6px; }
-  main.playing .tool-grid { display:flex; position:absolute; top:max(8px,env(safe-area-inset-top)); right:max(8px,env(safe-area-inset-right)); margin:0; }
-  main.playing .tool-grid button:not(:last-child) { display:none; }
-  main.playing .tool-grid button:first-child { display:flex; position:fixed; left:max(8px,env(safe-area-inset-left)); top:max(8px,env(safe-area-inset-top)); min-height:30px; padding:4px 6px; }
-  main.playing .tool-grid button:last-child { min-height:30px; padding:4px 6px; }
-}
-
 main.touch-fullscreen {
   --touch-left: max(14px, env(safe-area-inset-left));
   --touch-right: max(14px, env(safe-area-inset-right));

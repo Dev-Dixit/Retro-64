@@ -1018,3 +1018,165 @@ main:fullscreen .key-guide {
   }
   .pad-heading > span { letter-spacing: .8px; }
 }
+
+.desktop-pad-toggle { display: none !important; }
+
+@media (min-width: 920px) and (pointer: fine) {
+  :root { --desktop-header-height: 49px; }
+  body { background: #171817; }
+  .mast { height: var(--desktop-header-height); background: #1b1d1b; border-color: #30322e; }
+  .mast-inner {
+    max-width: 1600px;
+    width: calc(100% - 40px);
+    height: 100%;
+    gap: 12px;
+  }
+  .mast .wordmark { color: #f4efdf; font-size: 22px; letter-spacing: -1px; }
+  .mast .wordmark b { color: #ef9a75; }
+  .mast .mark { margin-right: 8px; gap: 2px; }
+  .mast .mark i { height: 14px; background: #dd8969; }
+  .mast nav { margin-left: auto; }
+  .mast nav button {
+    border: 0;
+    border-radius: 6px;
+    height: 32px;
+    padding: 0 10px;
+    color: #e3dece;
+    font-size: 13px;
+  }
+  .mast nav button.selected { color: #ffcfad; background: #342822; }
+  .mast-end { margin-left: 0; }
+  .mast-end .icon { background: #252724; color: #e3dece; border-color: #3a3d38; width: 33px; height: 32px; }
+
+  main:not(.touch-fullscreen) {
+    height: calc(100dvh - var(--desktop-header-height));
+    width: min(calc(100% - 40px), max(900px, calc((100dvh - 122px) * 1.65)), 1600px);
+    padding: 0 0 12px;
+  }
+  main:not(.touch-fullscreen) .page-heading,
+  main:not(.touch-fullscreen) .television > .screw,
+  main:not(.touch-fullscreen) .tv-heading,
+  main:not(.touch-fullscreen) .tv-foot,
+  main:not(.touch-fullscreen) .cart-stage,
+  main:not(.touch-fullscreen) .bay h2,
+  main:not(.touch-fullscreen) .bay .secondary-btn,
+  main:not(.touch-fullscreen) .cart-info small,
+  main:not(.touch-fullscreen) .cart-info .tag,
+  main:not(.touch-fullscreen) .utility h2,
+  main:not(.touch-fullscreen) .key-guide,
+  main:not(.touch-fullscreen) > footer { display: none; }
+
+  main:not(.touch-fullscreen) .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    height: 100%;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 10px;
+  }
+  main:not(.touch-fullscreen) .primary { display: contents; }
+  main:not(.touch-fullscreen) .television {
+    grid-row: 1;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  main:not(.touch-fullscreen) .bezel {
+    height: 100%;
+    border: 1px solid #3a3c38;
+    border-radius: 12px;
+    padding: 0;
+    background: #0b0c0b;
+    box-shadow: 0 9px 26px #08090855;
+  }
+  main:not(.touch-fullscreen) .screen {
+    height: 100%;
+    aspect-ratio: auto;
+    background: #090a09;
+    box-shadow: none;
+  }
+  main:not(.touch-fullscreen) .screen:not(.curve) { border-radius: 11px; }
+  main:not(.touch-fullscreen) .bezel:fullscreen { border: 0; border-radius: 0; }
+  main:not(.touch-fullscreen) .bezel:fullscreen .screen { height: 100dvh; border-radius: 0; }
+  main:not(.touch-fullscreen) .title-screen { background-size: cover; }
+  main:not(.touch-fullscreen) .title-screen.custom-rom {
+    background: radial-gradient(ellipse at 50% 65%, #343f37 0%, #1a231d 50%, #121713 84%);
+  }
+  main:not(.touch-fullscreen) .title-screen.custom-rom .title-copy {
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 90%;
+    margin: auto;
+    text-align: center;
+  }
+  main:not(.touch-fullscreen) .title-copy h2 { overflow-wrap: anywhere; }
+
+  main:not(.touch-fullscreen) .workspace > aside {
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    min-height: 50px;
+    padding-block: 6px;
+  }
+  main:not(.touch-fullscreen) .bay,
+  main:not(.touch-fullscreen) .utility {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: #e3dece;
+    box-shadow: none;
+  }
+  main:not(.touch-fullscreen) .bay { gap: 10px; min-width: 0; }
+  main:not(.touch-fullscreen) .cart-info { margin: 0; min-width: 0; }
+  main:not(.touch-fullscreen) .cart-info > div { min-width: 0; }
+  main:not(.touch-fullscreen) .cart-info h3 {
+    max-width: 140px;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+  main:not(.touch-fullscreen) .tool-grid,
+  main:not(.touch-fullscreen) .game-tools { display: flex; gap: 5px; margin: 0; }
+  main:not(.touch-fullscreen) .game-tools { border-left: 1px solid #3a3d38; padding-left: 6px; }
+  main:not(.touch-fullscreen) .tool-grid button,
+  main:not(.touch-fullscreen) .game-tools button,
+  main:not(.touch-fullscreen) .bay .primary-btn {
+    width: auto;
+    min-height: 33px;
+    white-space: nowrap;
+    padding: 0 8px;
+    border: 1px solid #40433d;
+    border-radius: 6px;
+    color: #f2eddf;
+    background: #252724;
+    box-shadow: none;
+    font-size: 12px;
+  }
+  main:not(.touch-fullscreen) .bay .primary-btn { background: #342822; border-color: #76513f; color: #ffcfad; }
+  main:not(.touch-fullscreen) .desktop-pad-toggle { display: flex !important; }
+  main:not(.touch-fullscreen) .desktop-pad-toggle[aria-expanded="true"] { background: #373c34; }
+  main:not(.touch-fullscreen) .controller-deck { display: none; }
+  main.show-desktop-pad:not(.touch-fullscreen) .controller-deck {
+    display: block;
+    grid-row: 3;
+    width: min(100%, 680px);
+    margin: 0 auto;
+  }
+  main:not(.touch-fullscreen) .controller-deck .pad-heading { margin-top: 6px; }
+}

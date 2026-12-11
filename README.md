@@ -15,7 +15,7 @@ Open the local Vite URL and press **Start**. The install step prepares the pinne
 
 **64-in-1** is the startup cartridge on both the dev server and static deployments. Press **Start** to open its built-in game menu. Its ROM is included in the production build with the project owner's stated distribution permission. **Star Forager** and **Orbit Duo** are available in the game library.
 
-On a phone, tap **Fullscreen** to play with translucent touch controls over the game. Use the sliders icon to edit the layout. Drag individual buttons in the preview, then adjust size, visibility, opacity, color or shape. Portrait and landscape layouts are saved separately in the current browser when you tap **Save layout**. Use the top-right exit button to return to the console. Browsers without native fullscreen use the available browser viewport.
+On a phone, **Press Start** opens fullscreen gameplay with your saved translucent touch controls. Use the sliders icon to edit the layout. Drag individual buttons in the preview, then adjust size, visibility, opacity, color or shape. Portrait and landscape layouts are saved separately in the current browser when you tap **Save layout**. Use the top-right exit button to return to the compact console or tap **Fullscreen** to reopen it. Browsers without native fullscreen use the available browser viewport.
 
 ## Play
 
