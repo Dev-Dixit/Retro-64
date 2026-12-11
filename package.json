@@ -1,0 +1,44 @@
+{
+  "name": "retro64",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/prepare-emulator.mjs",
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run",
+    "lint": "eslint src tests",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@emulatorjs/core-fceumm": "4.2.3",
+    "@emulatorjs/core-nestopia": "4.2.3",
+    "@emulatorjs/emulatorjs": "4.2.3",
+    "@fontsource/press-start-2p": "5.2.7",
+    "@fontsource/space-mono": "5.2.8",
+    "@noble/hashes": "1.8.0",
+    "lucide-react": "0.468.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "zustand": "5.0.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.38.0",
+    "@playwright/test": "1.56.1",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@vitejs/plugin-react": "4.7.0",
+    "autoprefixer": "10.4.21",
+    "eslint": "9.38.0",
+    "fake-indexeddb": "6.2.4",
+    "postcss": "8.5.6",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.46.2",
+    "vite": "6.3.6",
+    "vite-plugin-pwa": "1.1.0",
+    "vitest": "3.2.4"
+  }
+}

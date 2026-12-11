@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="connect-src 'self' blob: data:"
+    />
+    <title>Retro64 NES display</title>
+    <style>
+      html,
+      body,
+      #game {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #06080b;
+      }
+      canvas {
+        image-rendering: pixelated;
+      }
+      .ejs_menu_bar,
+      .ejs_virtualGamepad_open,
+      .ejs_virtualGamepad_parent,
+      .ejs_mobile_all {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <script>
+      // Physical controller input is routed by the outer console, which owns player
+      // assignments and dead zones. Keep the embedded input listener from duplicating it.
+      Object.defineProperty(navigator, "getGamepads", { value: () => [] });
+      window.bootRetro64 = (options, ready, fail) => {
+        let settled = false;
+        const finish = (callback, message) => {
+          if (settled) return;
+          settled = true;
+          observer.disconnect();
+          callback(message);
+        };
+        const observer = new MutationObserver(() => {
+          const message =
+            document.querySelector(".ejs_error_text")?.textContent;
+          if (message)
+            finish(
+              fail,
+              message + ". Try another core or check the cartridge mapper.",
+            );
+        });
+        observer.observe(document.body, {
+          attributes: true,
+          childList: true,
+          subtree: true,
+          characterData: true,
+        });
+        Object.assign(window, {
+          EJS_player: "#game",
+          EJS_core: options.core,
+          EJS_gameUrl: options.url,
+          EJS_gameName: options.hash || options.name,
+          EJS_startOnLoaded: true,
+          EJS_noAutoFocus: true,
+          EJS_gameID: parseInt((options.hash || "1").slice(0, 8), 16),
+          EJS_language: "en-US",
+          EJS_volume: options.volume ?? 0.6,
+          EJS_CacheLimit: 0,
+          EJS_color: "#f08c40",
+          EJS_backgroundColor: "#06080b",
+          EJS_threads: false,
+          EJS_disableLocalStorage: true,
+          EJS_pathtodata: "./emulator/",
+          EJS_defaultOptions: { "virtual-gamepad": "disabled" },
+          EJS_onGameStart: () => finish(ready),
+        });
+        const loader = document.createElement("script");
+        loader.src = "./emulator/loader.js";
+        loader.onerror = () =>
+          finish(fail, "The local emulator loader could not be opened.");
+        window.addEventListener("error", (event) => {
+          if (event.message) finish(fail, event.message);
+        });
+        if (typeof WebAssembly === "undefined") {
+          finish(fail, "This browser does not support WebAssembly.");
+          return;
+        }
+        document.head.appendChild(loader);
+      };
+    </script>
+  </body>
+</html>

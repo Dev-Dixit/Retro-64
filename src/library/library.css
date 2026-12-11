@@ -1,0 +1,32 @@
+.rom-library{background:#eeece0;border:1px solid #b6b7a8;color:#26392e;border-radius:.65rem;padding:clamp(1rem,3vw,2rem);text-align:left;min-width:0}
+.rom-library.is-dragging{outline:3px dashed #387449;outline-offset:-6px}
+.rom-library button{font:inherit;cursor:pointer;color:inherit}
+.rom-library button:focus-visible,.rom-list:focus-visible{outline:2px solid #b05529;outline-offset:2px}
+.rom-heading,.rom-tabs,.rom-actions,.rom-edit,.rom-confirm,.rom-pagination,.rom-notice{display:flex;align-items:center;gap:.5rem}
+.rom-heading{justify-content:space-between;flex-wrap:wrap;margin-bottom:1rem}
+.rom-heading h2{font:700 1.4rem/1.1 system-ui;margin:0}
+.rom-heading .rom-import{display:flex;align-items:center;gap:.55rem;background:#294932;color:#fff;border:0;border-radius:.3rem;padding:.65rem .95rem}
+.rom-tabs{border-bottom:1px solid #b8bdad;gap:1rem;margin-bottom:1rem}
+.rom-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;padding:.55rem .15rem;font-size:.875rem}
+.rom-tabs button[aria-pressed=true]{border-color:#254f37;font-weight:bold}
+.rom-empty{display:grid;justify-items:center;text-align:center;gap:.6rem;background:#e5e6d9;border:1px dashed #a5ad99;padding:2rem .75rem;border-radius:.35rem}
+.rom-empty span,.rom-title small{color:#586457;font-size:.82rem}
+.rom-row{display:flex;align-items:center;gap:.55rem;min-width:0;padding:.45rem .35rem;border-bottom:1px solid #c8ccbd}
+.rom-row.is-current{background:#dbe3ce}
+.rom-number{font:700 .84rem monospace;display:flex;gap:.25rem;align-items:center}
+.rom-number::before{content:'▸';visibility:hidden}
+.is-current .rom-number::before{visibility:visible;animation:rom-cursor 1.2s steps(1,end) infinite}
+@keyframes rom-cursor{75%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.is-current .rom-number::before{animation:none}}
+.rom-title{flex:1;text-align:left;min-width:0;display:grid;gap:.15rem;background:transparent;border:0;padding:.35rem}
+.rom-title strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rom-actions{gap:.1rem}
+.rom-actions button,.rom-edit button,.rom-notice button,.rom-pagination button{display:inline-grid;place-items:center;background:transparent;border:0;border-radius:.2rem;min-width:2rem;min-height:2rem}
+.rom-actions button:hover,.rom-pagination button:hover{background:#c7d2bb}
+.rom-edit,.rom-confirm{flex:1;min-width:0;flex-wrap:wrap}
+.rom-edit input{font:inherit;min-width:6rem;flex:1;width:0;background:#fffdf2;color:#213c2d;border:1px solid #849480;padding:.45rem}
+.rom-confirm button{border:1px solid #a7ad99;padding:.3rem;background:#f3f1e7}
+.rom-notice{justify-content:space-between;overflow-wrap:anywhere;font-size:.85rem}
+.rom-pagination{justify-content:flex-end;margin-top:.65rem;font: .82rem monospace}
+.rom-library button:disabled{cursor:default;opacity:.5}
+@media(max-width:440px){.rom-row{flex-wrap:wrap}.rom-actions{margin-left:auto}.rom-title{min-width:8rem}}

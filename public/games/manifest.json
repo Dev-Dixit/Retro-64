@@ -1,0 +1,20 @@
+[
+  {
+    "name": "64-in-1",
+    "url": "/games/64-in-1.nes",
+    "mode": "cartridge",
+    "startup": true
+  },
+  {
+    "name": "Star Forager",
+    "url": "/games/star-forager.nes",
+    "mode": "game",
+    "license": "0BSD"
+  },
+  {
+    "name": "Orbit Duo",
+    "url": "/games/orbit-duo.nes",
+    "mode": "cartridge",
+    "license": "0BSD"
+  }
+]
